@@ -1,59 +1,56 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
-import AppRoutes from "./routes"
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import { Routes, Route, NavLink } from 'react-router-dom';
+
 import Apresentacao from './components/Apresentacao';
 import RedeSocial from './components/RedeSocial';
 import Musica from './components/Musica';
 import Filmes from './components/Filmes';
 
-
 function App() {
-  const navigate = useNavigate();
-
-  const irParaApresentacao = () => {
-      navigate('/Apresentacao');
-  }
-  const irParaRedeSocial = () =>{
-    navigate('/RedeSocial')
-  }
-  const irParaMusica = () =>{
-    navigate('/Musica')
-  }
-   const irParaFilmes = () =>{
-    navigate('/Filmes')
-  }
   return (
-    <div className='nav'>
-      <button className="fixed-button1" onClick={irParaApresentacao}>
-        Apresentação
-      </button>
-      <Routes>
-        <Route path='/Apresentacao' element={<Apresentacao />} />
-      </Routes>
-      <button className="fixed-button2" onClick={irParaRedeSocial}>
-        Rede Social
-      </button>
-      <Routes>
-        <Route path='/RedeSocial' element={<RedeSocial />} />
-      </Routes>
-      <button className="fixed-button3" onClick={irParaMusica}>
-        Música
-      </button>
-      <Routes>
-        <Route path='/Musica' element={<Musica />} />
-      </Routes>
-      <button className="fixed-button4" onClick={irParaFilmes}>
-        Filmes
-      </button>
-      <Routes>
-        <Route path='/Filmes' element={<Filmes />} />
-      </Routes>
-      </div>
+    <>
+      <nav className="navbar-custom">
+        <NavLink
+          to="/Apresentacao"
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+        >
+          Apresentação
+        </NavLink>
 
-  ) 
+        <NavLink
+          to="/RedeSocial"
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+        >
+          Rede Social
+        </NavLink>
 
-  
+        <NavLink
+          to="/Musica"
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+        >
+          Música
+        </NavLink>
+
+        <NavLink
+          to="/Filmes"
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+        >
+          Filmes
+        </NavLink>
+      </nav>
+
+      <main className="conteudo">
+        <Routes>
+          <Route path="/" element={<Apresentacao />} />
+          <Route path="/Apresentacao" element={<Apresentacao />} />
+          <Route path="/RedeSocial" element={<RedeSocial />} />
+          <Route path="/Musica" element={<Musica />} />
+          <Route path="/Filmes" element={<Filmes />} />
+        </Routes>
+      </main>
+    </>
+  );
 }
 
 export default App;

@@ -9,7 +9,7 @@ function RedeSocial(){
     <br />
     <h2>Formula 1 driver @scuderiaferrari</h2>
     <br />
-    <button>Seguir</button>
+    <button className="Butao">Seguir</button>
     </div>
   )
 }
