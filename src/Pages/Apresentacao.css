@@ -1,0 +1,26 @@
+body {
+  background-color: #cc1414; /* fundo escuro */
+  font-family: Arial, sans-serif;
+  color: #f5f5f5; /* texto claro para contraste */
+  margin: 0;
+  padding: 0;
+}
+
+.cardApresentacao {
+  background-color: #6a04df; /* cor principal */
+  color: #fff;
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.cardApresentacao p {
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.cardApresentacao b {
+  color: #080025; /* destaque em dourado */
+}
